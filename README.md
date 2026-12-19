@@ -39,7 +39,35 @@
 ### Step 12: 
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+void swapv(int x, int y); void swapr(int *x, int *y);
+
+int main() { int a = 10, b = 20;
+
+printf("Before swapv: a = %d, b = %d\n", a, b);
+swapv(a, b);
+printf("After swapv: a = %d, b = %d\n", a, b);
+
+printf("Before swapr: a = %d, b = %d\n", a, b);
+swapr(&a, &b);
+printf("After swapr: a = %d, b = %d\n", a, b);
+
+return 0;
+}
+
+void swapv(int x, int y) {
+int temp = x;
+x = y; 
+y = temp; 
+printf("Inside swapv: x = %d, y = %d\n", x, y); }
+
+void swapr(int *x, int *y) { int temp = *x; *x = *y; *y = temp; printf("Inside swapr: x = %d, y = %d\n", *x, *y); }
+~~~
 # Output:
+<img width="1837" height="687" alt="image" src="https://github.com/user-attachments/assets/5b03eba2-d99c-4867-b7c0-c11abf561342" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +105,32 @@
 ### Step 10:
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+int fibo(int x);
+
+int main() { int n, i;
+
+printf("Enter the number of terms: ");
+scanf("%d", &n);
+
+printf("Fibonacci series of %d terms:\n", n);
+
+for (i = 0; i < n; i++) {
+    printf("%d ", fibo(i));
+}
+
+return 0;
+}
+int fibo(int x) { 
+if (x == 0 || x == 1) return x; 
+else return fibo(x - 1) + fibo(x - 2);
+}
+~~~
 # Output:
+<img width="1817" height="682" alt="image" src="https://github.com/user-attachments/assets/69158bf0-52ae-4663-acc6-fa6d74c88790" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +172,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit);
+
+int main() { int lowerLimit, upperLimit;
+
+printf("Enter the lower limit: ");
+scanf("%d", &lowerLimit);
+
+printf("Enter the upper limit: ");
+scanf("%d", &upperLimit);
+
+printf("Numbers in the given range:\n");
+printEvenOdd(lowerLimit, upperLimit);
+
+return 0;
+}
+
+void printEvenOdd(int cur, int limit) { if (cur > limit) return;
+
+if (cur == limit)
+    printf("%d", cur);
+else
+    printf("%d, ", cur);
+
+printEvenOdd(cur + 2, limit);
+}
+~~~
 # Output:
+<img width="1836" height="681" alt="image" src="https://github.com/user-attachments/assets/9c99076e-c70b-47e8-9a12-f984eee1323e" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +245,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+~~~
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit);
+
+int main() { int lowerLimit, upperLimit;
+
+printf("Enter the lower limit: ");
+scanf("%d", &lowerLimit);
+
+printf("Enter the upper limit: ");
+scanf("%d", &upperLimit);
+
+printf("Numbers in the given range:\n");
+printEvenOdd(lowerLimit, upperLimit);
+
+return 0;
+}
+
+void printEvenOdd(int cur, int limit) { if (cur > limit) return;
+
+if (cur == limit)
+    printf("%d", cur);
+else
+    printf("%d, ", cur);
+
+printEvenOdd(cur + 2, limit);
+}
+~~~
 # Output:
+<img width="1812" height="652" alt="image" src="https://github.com/user-attachments/assets/2d6ff064-fecb-43ec-8932-31614aa1e008" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +312,38 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+~~~
+#include <stdio.h> 
+
+#include <stdlib.h>
+
+int main() { int *ptr; int n, i, sum = 0;
+
+printf("Enter the number of elements: ");
+scanf("%d", &n);
+
+ptr = (int *)calloc(n, sizeof(int));
+
+if (ptr == NULL)
+    return 0;
+
+for (i = 0; i < n; i++) {
+    scanf("%d", ptr + i);
+}
+
+for (i = 0; i < n; i++) {
+    sum = sum + *(ptr + i);
+}
+
+printf("Sum = %d", sum);
+
+free(ptr);
+
+return 0;
+}
+~~~
 # Output:
+<img width="1090" height="467" alt="image" src="https://github.com/user-attachments/assets/4ad29b62-ac79-4cd2-b3ac-c67b04c5adab" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
